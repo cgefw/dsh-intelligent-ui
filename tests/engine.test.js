@@ -76,3 +76,10 @@ test('limits input and expanded trees', () => {
     ),
   )
 })
+test('every prompt example renders', () => {
+  let text
+  apply({ systemPrompt: { section: (v) => (text = v.text) } })
+  const blocks = [...text.matchAll(/```iui\n([\s\S]*?)\n```/g)]
+  assert.equal(blocks.length, 2)
+  for (const m of blocks) assert.equal(evaluate(m[1]).tag, 'box')
+})

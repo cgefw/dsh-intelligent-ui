@@ -9,7 +9,7 @@
 ![Desktop and Web](https://img.shields.io/badge/Desktop_%C2%B7_Web-React-148376)
 [![MIT](https://img.shields.io/badge/license-MIT-65748b)](LICENSE)
 
-[下载离线互动示例](https://github.com/cgefw/dsh-intelligent-ui/releases/download/v0.1.0/Intelligent-UI.html)　·　[快速安装](#安装)　·　[组件与语法](docs/protocol.md)　·　[English](README.en.md)
+[下载离线互动示例](https://github.com/cgefw/dsh-intelligent-ui/releases/download/v0.2.0/Intelligent-UI.html)　·　[快速安装](#安装)　·　[组件与语法](docs/protocol.md)　·　[English](README.en.md)
 
 </div>
 
@@ -28,14 +28,20 @@
 在 **Plugins → Add plugin** 粘贴下方地址，安装后重启。也可以直接使用下一段命令。
 
 ```text
-github:cgefw/dsh-intelligent-ui#v0.1.0
+github:cgefw/dsh-intelligent-ui#v0.2.0
 ```
 
 ```sh
-dsh plugin --profile desktop add "github:cgefw/dsh-intelligent-ui#v0.1.0"
+dsh plugin --profile desktop add "github:cgefw/dsh-intelligent-ui#v0.2.0"
 ```
 
 使用 DSH Web 时，把命令中的 `desktop` 换成 `web`。插件自带编译好的客户端。沿用 DSH 已配置的模型和凭据，插件本身无需 API Key。
+
+## 日常问答会主动显示卡片
+
+直接问「旅行拍风景，手机、微单和运动相机选哪个？」就可以。插件引导模型先给一句结论，再按拍摄场景组织选项。简单事实题仍可直接用一句话回答。
+
+如果模型只给出带标签的推荐列表、比较表或 Markdown 任务清单，插件也会在回答下方尝试补上可切换的对照卡或可勾选的清单。它只读取这条回答的可见文字，保留原文，不再调用模型。旧会话也能使用。未命中结构、已有代码块或已生成 iui 时不会再添加。
 
 ## 试着问
 

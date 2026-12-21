@@ -3,10 +3,18 @@ import { compile } from './compiler.js'
 import { run } from './runtime.js'
 import { view } from './view.jsx'
 import { storageKey, remember, restore } from './storage.js'
+import { AutoTail } from './automatic.jsx'
 import css from './panel.css'
 
 export const inject = ['slots']
 export function apply(ctx) {
+  const tail = 'conversation.chat.turnTail'
+  ctx.slots.inject(tail, () =>
+    ctx.slots.register(
+      { name: tail, id: 'dsh-intelligent-ui/automatic', order: 70 },
+      AutoTail,
+    ),
+  )
   const name = 'conversation.chat.markdown.fence'
   ctx.slots.inject(name, () =>
     ctx.slots.register(
