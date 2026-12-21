@@ -196,3 +196,30 @@ test('parallel branches keep separate explanatory details', async () => {
   assert.equal(mount.querySelectorAll('.iu-stage').length, 1)
   assert.equal(mount.querySelectorAll('.iu-branch small').length, 2)
 })
+test('an empty parallel group during streaming cannot lock the final answer in fallback', async () => {
+  const code =
+    '<box><flow><stage label="Input"/><group parallel={true}><stage label="One"/><stage label="Two"/></group></flow></box>'
+  await show(
+    code.slice(0, code.indexOf('<stage label="One"')),
+    'partial-flow',
+    true,
+  )
+  await show(code, 'partial-flow', false)
+  assert.equal(mount.querySelectorAll('.iu-branch').length, 3)
+})
+test('partial reports preserve existing edits through the last token', async () => {
+  const prefix =
+    'const [x,setX]=useState(false);\n<box><checkbox checked={x} label="Ready" onChange={setX}/>'
+  await show(prefix, 'editFlow', true)
+  await click(get('input'))
+  const group = prefix + '<flow><group parallel={true}>'
+  await show(group, 'editFlow', true)
+  assert.equal(get('input').checked, true)
+  await show(
+    group + '<stage label="Yes"/><stage label="No"/></group></flow></box>',
+    'editFlow',
+    false,
+  )
+  assert.equal(get('input').checked, true)
+  assert.ok(get('figure'))
+})

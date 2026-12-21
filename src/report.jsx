@@ -1,7 +1,7 @@
 import React from 'react'
 
 const numeric = /^[~≈约<>≤≥+\-−$¥€£\s]*\d[\d.,\s:～~–+%/−\-]*[^\d\s]{0,5}$/u
-export function Table({ tree }) {
+export function renderTable(tree, key) {
   const { headers, caption } = tree.props
   const rows = tree.children.filter(Boolean).map((row) => {
     const cells = row.props?.cells
@@ -27,6 +27,7 @@ export function Table({ tree }) {
   )
   return (
     <div
+      key={key}
       className="iu-scroll"
       tabIndex={0}
       role="region"
@@ -129,9 +130,9 @@ function layers(children, paint, depth = 0) {
   })
 }
 
-export function Flow({ tree, paint }) {
+export function renderFlow(tree, paint, key) {
   return (
-    <figure className="iu-flow">
+    <figure key={key} className="iu-flow">
       <div className="iu-layers">{layers(tree.children, paint)}</div>
       {tree.props.caption && <figcaption>{tree.props.caption}</figcaption>}
     </figure>

@@ -9,7 +9,7 @@
 ![Desktop and Web](https://img.shields.io/badge/Desktop_%C2%B7_Web-React-148376)
 [![MIT](https://img.shields.io/badge/license-MIT-65748b)](LICENSE)
 
-[下载离线互动示例](https://github.com/cgefw/dsh-intelligent-ui/releases/download/v0.3.0/Intelligent-UI.html)　·　[快速安装](#安装)　·　[组件与语法](docs/protocol.md)　·　[English](README.en.md)
+[下载离线互动示例](https://github.com/cgefw/dsh-intelligent-ui/releases/download/v0.3.1/Intelligent-UI.html)　·　[快速安装](#安装)　·　[组件与语法](docs/protocol.md)　·　[English](README.en.md)
 
 </div>
 
@@ -28,11 +28,11 @@
 在 **Plugins → Add plugin** 粘贴下方地址，安装后重启。也可以直接使用下一段命令。
 
 ```text
-github:cgefw/dsh-intelligent-ui#v0.3.0
+github:cgefw/dsh-intelligent-ui#v0.3.1
 ```
 
 ```sh
-dsh plugin --profile desktop add "github:cgefw/dsh-intelligent-ui#v0.3.0"
+dsh plugin --profile desktop add "github:cgefw/dsh-intelligent-ui#v0.3.1"
 ```
 
 使用 DSH Web 时，把命令中的 `desktop` 换成 `web`。插件自带编译好的客户端。沿用 DSH 已配置的模型和凭据，插件本身无需 API Key。
