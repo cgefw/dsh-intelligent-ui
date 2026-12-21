@@ -1,0 +1,14 @@
+const [n,setN]=useState(26);
+const a=15+n;
+<box>
+  <title>哪种计费方式更划算？</title>
+  <table headers={["方案","月费","每次","每月合计","全年合计"]}>
+    <row cells={["按次","15 元","1 元",a+" 元",a*12+" 元"]}/>
+    <row cells={["包月","45 元","0 元","45 元","540 元"]}/>
+  </table>
+  <slider label="每月使用" min={0} max={60} unit="次" value={n} onChange={setN}/>
+  <row>
+    <badge color={a===45 ? "blue":"green"}>{a===45 ? "费用相同" : a < 45 ? "按次更省" : "包月更省"}</badge>
+    <text>{a===45 ? "正好达到临界点" : "一年可以节省 "+ Math.abs(a-45)*12 + " 元"}</text>
+  </row>
+</box>

@@ -2,24 +2,24 @@
 
 # DSH Intelligent UI
 
-**让 DeepSeek Harness 的回答可以直接操作。**
+**在 DeepSeek Harness 里直接看懂流程、比较方案、试算结果。**
 
 [![Release](https://img.shields.io/github/v/release/cgefw/dsh-intelligent-ui?color=387fee&label=release)](https://github.com/cgefw/dsh-intelligent-ui/releases/latest)
 ![DeepSeek Harness](https://img.shields.io/badge/DSH-0.3.0--rc.4-161b22)
 ![Desktop and Web](https://img.shields.io/badge/Desktop_%C2%B7_Web-React-148376)
 [![MIT](https://img.shields.io/badge/license-MIT-65748b)](LICENSE)
 
-[下载离线互动示例](https://github.com/cgefw/dsh-intelligent-ui/releases/download/v0.2.0/Intelligent-UI.html)　·　[快速安装](#安装)　·　[组件与语法](docs/protocol.md)　·　[English](README.en.md)
+[下载离线互动示例](https://github.com/cgefw/dsh-intelligent-ui/releases/download/v0.3.0/Intelligent-UI.html)　·　[快速安装](#安装)　·　[组件与语法](docs/protocol.md)　·　[English](README.en.md)
 
 </div>
 
-> 把 3 个贝果的配方换算成 7 个。如果临时想做 8 个呢？
+> 方案 A 每月 15 元，每次再付 1 元。方案 B 每月 45 元不限次。一个月用 26 次，选哪个？
 
-拖一下滑块，面粉、水和盐的克数一起更新。点一下跑步曲线上的第 8 次，就能看到比第一次快了 150 秒。调整数值无需再等模型回复。
+**选 A，每月省 4 元。** 把下图右上角的滑块拖到 30 次，两种方案刚好同价。再多用一次，推荐就会换成 B。下载离线示例即可操作。
 
-![六个由插件渲染的示例，包括跑步图、配方、手冲、文本对比、清单与轨道图](docs/preview.png)
+![插件渲染的流程图、方案比较、配方换算、折线图与轨道图](docs/preview.png)
 
-*示例页使用插件的实际渲染器。下载上方 HTML 后用浏览器打开，可离线操作，无需密钥。*
+*八个示例使用与插件相同的渲染器。下载 HTML 后在浏览器中打开即可操作，无需密钥。*
 
 ## 安装
 
@@ -28,20 +28,27 @@
 在 **Plugins → Add plugin** 粘贴下方地址，安装后重启。也可以直接使用下一段命令。
 
 ```text
-github:cgefw/dsh-intelligent-ui#v0.2.0
+github:cgefw/dsh-intelligent-ui#v0.3.0
 ```
 
 ```sh
-dsh plugin --profile desktop add "github:cgefw/dsh-intelligent-ui#v0.2.0"
+dsh plugin --profile desktop add "github:cgefw/dsh-intelligent-ui#v0.3.0"
 ```
 
 使用 DSH Web 时，把命令中的 `desktop` 换成 `web`。插件自带编译好的客户端。沿用 DSH 已配置的模型和凭据，插件本身无需 API Key。
 
-## 日常问答会主动显示卡片
+## 模型如何选择呈现方式
 
-直接问「旅行拍风景，手机、微单和运动相机选哪个？」就可以。插件引导模型先给一句结论，再按拍摄场景组织选项。简单事实题仍可直接用一句话回答。
+插件把排版指引传给当前模型，由模型判断哪些信息放在一起更好理解。普通问题直接问即可。
 
-如果模型只给出带标签的推荐列表、比较表或 Markdown 任务清单，插件也会在回答下方尝试补上可切换的对照卡或可勾选的清单。它只读取这条回答的可见文字，保留原文，不再调用模型。旧会话也能使用。未命中结构、已有代码块或已生成 iui 时不会再添加。
+| 读者需要做什么 | 回答里会看到什么 |
+| --- | --- |
+| 看清差异 | 同一张表列出选项和共同指标。可以试算时，输入和结果放在一起。 |
+| 理解系统 | 关键指标并排展示，分组、并行步骤和结果之间自动连线。 |
+| 探索变化 | 调整数量或条件，直接看图表、示意图和计算结果更新。 |
+| 确认简单事实 | 一句话即可，不再给普通段落或列表追加卡片。 |
+
+旧版 `iui` 卡片也会经过检查。切换同一选项的重复按钮会被移除。单组选择器只有文字和数字变化时，兼容的布局会展开成对照表。已有纯文字回答保持原样，生成新图需要重新提问。
 
 ## 试着问
 
@@ -49,6 +56,7 @@ dsh plugin --profile desktop add "github:cgefw/dsh-intelligent-ui#v0.2.0"
 
 | 想试什么 | 可以直接发送的问题 |
 | --- | --- |
+| 流程图 | 一封邮件从点发送到对方收件箱，中间发生了什么？ |
 | 动态换算 | 3 个贝果需要 225 克面粉、135 克水和 6 克盐。用滑块调整数量，默认 7 个，并排列出三项用量。 |
 | 选点联动 | 最近八次跑 5 公里用了 28.2、27.5、27.9、27.2、26.5、26.9、26.2、25.7 分钟。画个可点击的折线图，看每次比首次快了多少秒。 |
 | 交互图解 | 用一个深色 SVG 画地月圆轨道，用 0 到 360 度的滑块控制月球位置，按 27.3 天一圈显示天数。 |
@@ -80,7 +88,7 @@ npm test
 npm run demo
 ```
 
-打开生成的 `demo.html` 查看[六个示例](examples)。卸载前完全退出客户端，执行下方命令后重新打开。
+打开生成的 `demo.html` 查看[八个示例](examples)。卸载前完全退出客户端，执行下方命令后重新打开。
 
 ```sh
 dsh plugin --profile desktop remove dsh-intelligent-ui

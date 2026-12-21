@@ -15,7 +15,7 @@ Object.assign(globalThis, {
   IS_REACT_ACT_ENVIRONMENT: true,
 })
 const { createRoot } = await import('react-dom/client')
-let Panel, AutoTail
+let Panel
 window.__ModuleLoader__ = {
   load({ factory }) {
     const plugin = factory(createRequire(import.meta.url))
@@ -23,10 +23,6 @@ window.__ModuleLoader__ = {
       slots: {
         inject: (_, f) => f(),
         register: ({ name, key }, fn) => {
-          if (name === 'conversation.chat.turnTail') {
-            AutoTail = fn
-            return
-          }
           assert.equal(name, 'conversation.chat.markdown.fence')
           assert.equal(key, 'iui')
           Panel = fn
@@ -103,57 +99,100 @@ test('tabs and stepper share derived values', async () => {
   await click(get('.iu-step button:last-child'))
   assert.match(get('.iu-grid').textContent, /810ml/)
 })
-async function answer(text, end = {}, turn = 1) {
-  const data = new Map([
-    [
-      'turn-tail',
-      {
-        closing: {
-          blocks: [
-            { kind: 'reasoning', text: '- 推荐：隐藏\n- 替代：隐藏' },
-            { kind: 'text', text },
-          ],
-        },
-      },
-    ],
-  ])
-  await act(() =>
-    root.render(React.createElement(AutoTail, { turn: { end, turn, data } })),
+const tabs = `const [p,choose]=useState(0);
+<box>
+  <title>Delivery</title>
+  <tabs options={["Same day","Standard"]} value={p} onChange={choose}/>
+  <row><metric label="Cost" value={[12,4][p]} unit="€"/><badge>{["Door","Pickup"][p]}</badge></row>
+  <text>{["By noon","Two days"][p]}</text>
+  <row><button onClick={()=>choose(0)}>Fast</button><button onClick={()=>choose(1)}>Slow</button></row>
+</box>`
+test('read-only alternatives are visible together and duplicates disappear', async () => {
+  await show(tabs, 'static')
+  assert.equal(mount.querySelectorAll('tbody tr').length, 2)
+  assert.equal(get('button'), null)
+  assert.match(
+    get('tbody').textContent,
+    /Same day12€DoorBy noonStandard4€PickupTwo days/,
   )
-}
-test('existing Markdown advice gets a local comparison without another model turn', async () => {
-  const text =
-    '- **武器类型**：弓\n- **首选**：长弓，适合远距离\n- **下位替代**：短弓，便于携带'
-  await answer(text, undefined)
-  assert.equal(get('.iu-title').textContent, '快速对照')
-  await click(get('.iu-tabs button:last-child'))
-  assert.match(mount.textContent, /短弓/)
-  assert.doesNotMatch(mount.textContent, /隐藏/)
-  await click(get('.iu-reset'))
-  assert.equal(mount.textContent, '')
 })
-test('automatic summary ignores incomplete turns, plain facts, code and existing UI', async () => {
-  for (const sample of [
-    '巴黎。',
-    '- 日期：周二\n- 地点：学校',
-    '```iui\n<box/>\n```\n- 推荐：A\n- 备选：B',
-    '```js\n- 推荐：A\n- 备选：B\n```',
+test('only redundant actions are pruned even while streaming', async () => {
+  await show(
+    tabs.replace(
+      '</box>',
+      '<button onClick={()=>choose(1-p)}>Toggle</button></box>',
+    ),
+    'toggle',
+    true,
+  )
+  assert.equal(mount.querySelectorAll('.iu-btn').length, 1)
+  await click(get('.iu-btn'))
+  assert.match(get('.iu-metric').textContent, /4€/)
+})
+test('independent state and out-of-range actions are retained', async () => {
+  await show(
+    'const [k,setK]=useState(0);\n' +
+      tabs.replace(
+        '</box>',
+        '<button onClick={()=>setK(1)}>Other</button><button onClick={()=>choose(2)}>More</button></box>',
+      ),
+    'more',
+  )
+  assert.equal(mount.querySelectorAll('.iu-btn').length, 2)
+  assert.equal(mount.querySelectorAll('.iu-tabs button').length, 2)
+})
+test('computed table updates across the break-even point', async () => {
+  await show(load('plans'), 'plans')
+  assert.match(get('tbody').textContent, /492 元/)
+  for (const [n, verdict] of [
+    [30, '费用相同'],
+    [40, '包月更省'],
   ]) {
-    await answer(sample, {}, 2)
-    assert.equal(mount.textContent, '')
+    const range = get('input')
+    await act(() => {
+      Object.getOwnPropertyDescriptor(
+        window.HTMLInputElement.prototype,
+        'value',
+      ).set.call(range, String(n))
+      range.dispatchEvent(new window.Event('input', { bubbles: true }))
+    })
+    assert.equal(get('.iu-badge').textContent, verdict)
   }
-  await answer('- 推荐：A\n- 备选：B', null, 3)
-  assert.equal(mount.textContent, '')
 })
-test('handles recommendation tables and task lists', async () => {
-  await answer(
-    '推荐对比\n| 机型 | 优势 |\n| --- | --- |\n| A | 便携 |\n| B | 续航 |',
-    {},
-    4,
+test('flow handles parallel stages, groups and captions', async () => {
+  await show(load('flow'), 'flow')
+  assert.equal(mount.querySelectorAll('.iu-group').length, 2)
+  assert.equal(mount.querySelectorAll('.iu-branch').length, 9)
+  assert.match(get('figcaption').textContent, /校验/)
+})
+test('invalid table shapes and non-allowlisted flow children fail closed', async () => {
+  await show(
+    '<box><table headers={["a"]}><row cells={[1,2]}/></table></box>',
+    'badtable',
   )
+  assert.equal(mount.textContent, 'fallback')
+  await show('<box><flow><img/></flow></box>', 'badflow')
+  assert.equal(mount.textContent, 'fallback')
+})
+test('stage names survive both single and parallel values', async () => {
+  await show(
+    '<box><flow><stage label="Start" items={["120"]}/><stage label="Checks" items={["Red","Blue"]}/></flow></box>',
+    'stage',
+  )
+  assert.match(get('.iu-flow').textContent, /Start · 120ChecksRedBlue/)
+})
+test('switching to a table on completion does not leave an irrelevant reset', async () => {
+  await show(tabs, 'finish', true)
   await click(get('.iu-tabs button:last-child'))
-  assert.match(mount.textContent, /续航/)
-  await answer('- [x] 拍照\n- [ ] 备份', {}, 5)
-  await click(get('label:last-child input'))
-  assert.match(mount.textContent, /2 \/ 2/)
+  await show(tabs, 'finish', false)
+  assert.equal(get('button'), null)
+  assert.ok(get('table'))
+})
+test('parallel branches keep separate explanatory details', async () => {
+  await show(
+    '<box><flow><group parallel={true}><stage label="Air" detail="Next day"/><stage label="Rail" detail="Three days"/></group></flow></box>',
+    'parallel',
+  )
+  assert.equal(mount.querySelectorAll('.iu-stage').length, 1)
+  assert.equal(mount.querySelectorAll('.iu-branch small').length, 2)
 })

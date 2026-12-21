@@ -8,7 +8,6 @@ const [n, setN] = useState(7);
   <title>面粉用量</title>
   <metric label="高筋面粉" value={n * 75} unit="克" color="blue"/>
   <slider label="贝果数量" value={n} min={1} max={20} step={1} onChange={setN}/>
-  <button onClick={() => setN(3)}>恢复 3 个</button>
 </box>
 ```
 
@@ -18,6 +17,8 @@ const [n, setN] = useState(7);
 | --- | --- |
 | box / row / grid | 纵向、横向、网格。grid 的 columns 为 1–4，窄屏自动调整。 |
 | title / text / muted / badge / divider | 标题、正文、辅助说明、标记和分隔线。 |
+| table / row | 表头 headers 和每行的 cells 都是一维数组，列数必须相同，最多 12 列、100 行。可选 caption。见[动态表格](../examples/plans.iui)。 |
+| flow / group / stage | stage 用 label 和可选 detail 描述节点，items 数组表示同层分支。group 为步骤分组，parallel={true} 表示并排展示同级带 label 的节点。每层最多 8 个分支，分组最多嵌套 3 层。见[流程图](../examples/flow.iui)。 |
 | metric / progress | 指标使用 label、value、unit。进度使用 value 和 max。 |
 | slider / stepper / number | label、min、max、step、value、onChange。回调直接接收数字。 |
 | checkbox / button | checked 和 onChange，或 onClick 调用单个状态更新函数。 |

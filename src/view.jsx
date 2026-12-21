@@ -1,3 +1,4 @@
+import { Table, Flow } from './report.jsx'
 import React from 'react'
 import { Chart, Diff } from './chart.jsx'
 const palette = {
@@ -43,6 +44,9 @@ function graphic(tag, p, children, key) {
 export function view(tree, key = 0, inSvg = false) {
   if (!tree || typeof tree !== 'object') return tree
   const { tag, props: p } = tree
+  if (!inSvg && tag === 'table') return <Table key={key} tree={tree} />
+  if (!inSvg && tag === 'flow')
+    return <Flow key={key} tree={tree} paint={paint} />
   const child = tree.children.map((c, i) => view(c, i, inSvg || tag === 'svg'))
   if (inSvg) return graphic(tag, p, child, key)
   const { label, unit, value, onChange, checked } = p
