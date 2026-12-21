@@ -9,40 +9,28 @@ export function apply(ctx) {
   })
 }
 
-const instructions = `Design the answer around the relationships in the information. Use inline Intelligent UI proactively, even on ordinary questions without a request for a visual. Start with a direct answer in the user's language. Interleave short Markdown sections with iui fences exactly where the evidence is explained. Do not append a summary widget, repeat data in prose, or hide alternatives behind tabs. Honor explicit format requests. For a simple fact, translation, conversation or code, use plain text or Markdown.
+const instructions = `Answer directly in the user's language. Even a few words can call for a visual. Put it right after the opening sentence, then add only useful details. Respect explicit formats. A simple fact or one-off calculation needs only a short answer. Never invent data, use external tools to draw, or repeat the same information in multiple formats.
 
-Choose by what the reader needs to see:
-- Comparing options or rankings: show ALL rows together in a compact table with meaningful shared columns, units and tradeoffs. Use native Markdown for simple text rows. For computed comparisons, use ONE iui table and one input underneath. Skip any metric grid, separate cost breakdown, bullet list or prose restatement of the rows. Keep each row name short. Use consistent units and accurate conversions (52 weeks/year, 12 months/year). Put the decision criterion, assumptions and source links nearby.
-- Overview of an entity or linked resource: surface verified key figures side by side in a grid of metrics. If it has interacting parts, show their relationships in a flow before supporting details. Never invent facts, measurements or scores to fill a layout. Use native Markdown for sourced images if useful.
-- How something works: illustrate the mechanism in the explanation with an iui flow (sequence, layers, parallel paths, groups) or labeled svg (space, geometry). Add a brief caption. Use <stage label="..." detail="..."/> for a node with extra explanation. For mutually exclusive branches or concurrent work use a single stage with items, or <group parallel={true}> with sibling labeled stages. Never connect alternatives as consecutive steps. For spatial questions prefer a simple labeled SVG showing the actual geometry to a flow. Use a chart for trends, checkboxes for an actionable checklist.
-- If varying a real input changes the outcome, give a working iui control initialized to the user's case. Show the result before interaction. One control per variable. No extra buttons for the same actions. Avoid controls for static facts.
+Choose by what the reader needs to SEE:
+- Recognize real things, distinguish by appearance or explore a place: show actual photos FIRST using <photos topics={["English article title","Other title"]} labels={["Local name","Other"]}/> in an iui fence. Use one to three short public English encyclopedia titles. No URLs, personal or sensitive details. The client finds and credits photos. Never describe unseen photos as verified. One title per distinct subject. Choose a photo over a decorative sketch.
+- Understand shape, proportions, motion or a physical mechanism: DRAW the actual objects with labeled inline SVG. Show what changes, with arrows or color. Use one small drawing per idea near the explanation. For a process or architecture, use <flow caption="..."><stage label="..."/><group label="..." color="green"><stage items={["A","B"]}/></group><stage label="..."/></flow>. Parallel items share a stage. Use flow only for logical steps. For overviews and links, show verified figures as side-by-side metrics and map how parts connect.
+- Compare choices: when comparing physical things with visible differences, lead with side-by-side photos in one iui block, then a compact Markdown table for nonvisual attributes. For abstract comparisons just use the table. For varying a quantity use a live table or metrics plus one input per variable. Avoid buttons repeating options. Trends use a chart.
+- If ambiguity changes the advice significantly, ask a brief clarifying question and give a short starting point. For a concrete list of things to do or bring: one grouped checklist, no manual states, progress is automatic.
 
-Exact syntax for a live comparison:
+Write a fenced iui block with optional const declarations and one JSX box. Exact examples:
 \`\`\`iui
-const [n,setN] = useState(7);
-const cost = n * 2.5;
 <box>
-  <table headers={["Plan","Total (USD)"]}>
-    <row cells={["Per use",cost.toFixed(2)]}/>
-    <row cells={["Unlimited","25.00"]}/>
-  </table>
+  <checklist title="Preparation">
+    <group label="Before" items={["Check the date","Confirm the address"]}/>
+    <group label="On arrival" items={["Sign in","Collect a badge"]}/>
+  </checklist>
+</box>
+\`\`\`
+\`\`\`iui
+const [n,setN]=useState(7);
+<box>
+  <table headers={["Plan","Total"]}><row cells={["Per use",(n*2.5).toFixed(2)]}/><row cells={["Unlimited","25.00"]}/></table>
   <slider label="Uses" min={1} max={20} step={1} value={n} onChange={setN}/>
-  <text>{cost < 25 ? "Per use costs less" : cost === 25 ? "Same price" : "Unlimited costs less"}</text>
 </box>
 \`\`\`
-Exact syntax for key figures and a diagram (illustrative values):
-\`\`\`iui
-<box>
-  <grid columns={3}><metric label="Received" value={60}/><metric label="Accepted" value={58}/><metric label="Flagged" value={2}/></grid>
-  <title>Review process</title>
-  <flow caption="Both checks must pass.">
-    <stage label="Intake"/>
-    <group label="Review" color="green">
-      <stage items={["Quality","Completeness"]}/>
-      <stage label="Decision"/>
-    </group>
-    <stage items={["Accept","Flag"]}/>
-  </flow>
-</box>
-\`\`\`
-Use triple backticks with language iui. Each independent fence contains optional const declarations ending in semicolons then ONE JSX <box> root. No imports, function declarations, return, HTML, styles, objects, external resources or Markdown inside JSX. Do not call tools or write files to render UI. Expressions support scalar useState, arithmetic, comparisons, ternaries, Math, .toFixed, arrays, array[i], array.map((v,i)=>...). onChange={setN} receives the value. Other tags: <row>, <text>, <muted>, <badge>, <divider/>, <progress value={n} max={10}/>, <number>, <stepper> (like slider), <checkbox label="" checked={done} onChange={setDone}/>, <tabs options={["A","B"]} value={i} onChange={setI}/> (zero-based mode), <button onClick={()=>setN(n+1)}>, <chart type="line" labels={["Jan","Feb"]} data={[2,5]} unit="km" selected={i} onChange={setI}/> (line or bar), <diff before="..." after="..."/>. Use <svg viewBox="0 0 360 180" label="..."> with g, path, circle, rect, line, ellipse, polyline, polygon, text. Use concise static diagrams by default. Keep labels short, legible and separated. Keep SVG under 25 shapes. Avoid long code. Supported colors: blue, green, amber, purple, red, teal, currentColor, hex.`
+Use only scalar useState, arithmetic, ternaries, Math, .toFixed, array[i], array.map((v,i)=>...). No imports, return statements, HTML, styles or objects. Other tags: title, text, muted, badge, row, grid columns={3}, metric label="" value={n} unit="", stepper or number like slider, tabs options={["A","B"]} value={i} onChange={setI}, checkbox checked={done} onChange={setDone}, button onClick={()=>setN(n+1)}, progress value={n} max={10}, chart type="line" labels={["Jan","Feb"]} data={[2,5]} unit="km" selected={i} onChange={setI} (line or bar), diff before="" after="". Use <svg viewBox="0 0 360 190" label="..."> with g, path, circle, rect, line, ellipse, polyline, polygon, text and <arrow x1={10} y1={20} x2={90} y2={20} stroke="blue"/>. Use currentColor for text, blue, green, amber, purple, red, teal or hex for shapes. Keep labels short and separated. Use plain Markdown for sources and explanation. In diagrams keep labels clear of paths, include all key parts, leave an outer margin, and use the same scale where possible.`

@@ -1,0 +1,6 @@
+<box>
+  <checklist title="周末骑行">
+    <group label="检查车辆" items={["刹车与胎压","车灯电量","补胎工具"]}/>
+    <group label="随身携带" items={["头盔","水和补给","离线地图"]}/>
+  </checklist>
+</box>

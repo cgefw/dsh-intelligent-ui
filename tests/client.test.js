@@ -223,3 +223,76 @@ test('partial reports preserve existing edits through the last token', async () 
   assert.equal(get('input').checked, true)
   assert.ok(get('figure'))
 })
+test('grouped checklist keeps progress through streaming and resets once', async () => {
+  const initial =
+    '<box><checklist title="Launch"><group label="Build" items={["Test","Pack"]}/>'
+  await show(initial, 'progress', true)
+  await click(get('input'))
+  await show(
+    initial + '<group label="Ship" items={["Publish"]}/></checklist></box>',
+    'progress',
+  )
+  assert.equal(get('[aria-live]').textContent, '1 / 3')
+  assert.equal(mount.querySelectorAll('.iu-check').length, 3)
+  await click(get('.iu-reset'))
+  assert.equal(get('[aria-live]').textContent, '0 / 3')
+})
+test('legacy count expressions and arrow glyphs render without embedded URLs', async () => {
+  await show(
+    '<box><text>{[true,false,true].filter(Boolean).length}</text><svg><arrow x1={1} x2={28} y1={2} y2={3} stroke="url(x)"/></svg></box>',
+    'arrow',
+  )
+  assert.equal(get('.iu-text').textContent, '2')
+  assert.equal(get('line').getAttribute('stroke'), 'currentColor')
+  assert.ok(get('path'))
+})
+test('images start only on request, never from variables or arbitrary origins', async (t) => {
+  let count = 0
+  t.mock.method(globalThis, 'fetch', async (url) => {
+    count++
+    assert.equal(new URL(url).hostname, 'commons.wikimedia.org')
+    return {
+      ok: true,
+      headers: new Headers(),
+      json: async () => ({
+        query: {
+          pages: [
+            {
+              title: 'File:Example.jpg',
+              pageid: 123,
+              imageinfo: [
+                {
+                  thumburl:
+                    'https://upload.wikimedia.org/wikipedia/commons/a/a1/Example.jpg',
+                  thumbwidth: 500,
+                  thumbheight: 350,
+                  extmetadata: { LicenseShortName: { value: 'CC0' } },
+                },
+              ],
+            },
+          ],
+        },
+      }),
+    }
+  })
+  await show('<box><photos topics={["https://example.org"]}/></box>', 'no-url')
+  assert.equal(get('button'), null)
+  await show(
+    'const a="Fruit";\n<box><photos topics={[a]}/></box>',
+    'no-dynamic',
+  )
+  assert.equal(get('button'), null)
+  await show('<photos topics={["Green tea"]} labels={["茶"]}/>', 'gallery')
+  assert.equal(count, 0)
+  await click(get('button'))
+  assert.equal(count, 1)
+  assert.equal(get('a').href, 'https://commons.wikimedia.org/?curid=123')
+  assert.equal(get('img').getAttribute('referrerpolicy'), 'no-referrer')
+  assert.equal(get('strong').textContent, '茶')
+  await click(get('.iu-credit button'))
+  await show('<box><photos topics={["Green tea"]}/></box>', 'enabled')
+  assert.equal(count, 1)
+  assert.ok(get('img'))
+  await click(get('.iu-credit button'))
+  assert.equal(get('img'), null)
+})
