@@ -1,0 +1,31 @@
+# DSH Intelligent UI
+
+[中文](README.md) · [Interactive offline demo](https://github.com/cgefw/dsh-intelligent-ui/releases/download/v0.1.0/Intelligent-UI.html) · [Examples](examples)
+
+Interactive answers inside DeepSeek Harness. Select a point on a running chart, scale a recipe or move a moon around its orbit. The model composes the layout and formulas. Each subsequent interaction runs locally.
+
+![Six examples rendered by the plugin](docs/preview.png)
+
+### Install
+
+Start [DeepSeek Harness](https://www.deepseek.com/en/download/) once, then quit it completely. Run the following and reopen the app. Replace `desktop` with `web` for DSH Web.
+
+```sh
+dsh plugin --profile desktop add "github:cgefw/dsh-intelligent-ui#v0.1.0"
+```
+
+Start a new conversation and try “Three bagels take 225 g flour, 135 g water and 6 g salt. Give me an interactive slider to scale the batch. Start at seven.”
+
+### How it works
+
+A prompt section teaches the model to mix Markdown with fenced `iui` blocks. DSH passes each block to a streaming client parser. An allowlisted AST interpreter computes local state and formulas, then React renders native chat controls. The client recovers incomplete tags and keeps edits as more tokens arrive. Unsupported completed blocks fall back to source.
+
+Your configured DSH provider receives the usual model request, including the format instructions. The plugin does not collect credentials or send events to a server. Numeric and Boolean edits may survive a refresh in the current tab through sessionStorage. The model cannot access browser globals or run arbitrary JS through this interpreter. DSH tools and other plugins have their own permissions.
+
+Tested on DSH Desktop 0.3.0-rc.4 for Apple Silicon. Output quality varies with the model. This independent implementation draws on [OpenAI’s engineering article](https://openai.com/index/how-we-built-intelligent-ui/). It is unaffiliated with OpenAI or DeepSeek.
+
+### Build and test
+
+Run `npm ci`, `npm run build`, `npm test` and `npm run demo` using Node 26.13.1. Open the resulting `demo.html` locally. To uninstall, quit DSH and run `dsh plugin --profile desktop remove dsh-intelligent-ui`.
+
+[MIT](LICENSE) · [Third-party notices](NOTICE)

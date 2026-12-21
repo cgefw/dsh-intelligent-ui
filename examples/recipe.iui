@@ -1,0 +1,14 @@
+const [n, setN] = useState(7);
+const flour = n * 75;
+const water = n * 45;
+const salt = n * 2;
+<box>
+  <title>贝果配方计算</title>
+  <slider label="贝果数量（个）" min={1} max={24} step={1} value={n} onChange={setN}/>
+  <grid columns={3}>
+    <metric label="面粉" value={flour} unit="克"/>
+    <metric label="水" value={water} unit="克"/>
+    <metric label="盐" value={salt} unit="克"/>
+  </grid>
+  <muted>每个贝果：75 克面粉、45 克水、2 克盐。拖动滑块调整份数。</muted>
+</box>

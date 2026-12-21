@@ -1,0 +1,16 @@
+const times = [28.2, 27.5, 27.9, 27.2, 26.5, 26.9, 26.2, 25.7];
+const labels = ["第1次", "第2次", "第3次", "第4次", "第5次", "第6次", "第7次", "第8次"];
+const [selected, setSelected] = useState(7);
+const gain = Math.round((times[0] - times[selected]) * 60);
+const best = Math.min(...times);
+<box>
+  <title>最近八次 5 公里跑步</title>
+  <muted>点选折线上的任意一次，查看该次用时及相比首次快了多少秒。</muted>
+  <chart type="line" labels={labels} data={times} unit="分钟" selected={selected} onChange={setSelected} />
+  <divider/>
+  <row>
+    <metric label={labels[selected] + " · 用时"} value={times[selected].toFixed(1)} unit="分钟" color="blue"/>
+    <metric label="比首次快" value={gain} unit="秒" color={gain > 0 ? "green" : "amber"}/>
+  </row>
+  <text>{selected === 0 ? "首次成绩，作为比较基准。" : "相比首次的 28.2 分钟，这次进步了 " + gain + " 秒。" + (times[selected] === best ? " 也是八次中的最佳成绩。" : "")}</text>
+</box>

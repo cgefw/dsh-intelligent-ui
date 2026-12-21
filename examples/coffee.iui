@@ -1,0 +1,10 @@
+const [cups, setCups] = useState(2);
+const [mode, setMode] = useState(1);
+const ratios = [14, 16, 18];
+const grounds = 15 * cups;
+<box>
+  <title>手冲咖啡</title>
+  <row><tabs options={["浓郁","均衡","轻盈"]} value={mode} onChange={setMode}/><badge color="green">粉水比 1 ∶ {ratios[mode]}</badge></row>
+  <stepper label="杯数" min={1} max={8} value={cups} onChange={setCups}/>
+  <grid><metric label="咖啡粉" value={grounds} unit="g"/><metric label="注水量" value={grounds*ratios[mode]} unit="ml" color="teal"/></grid>
+</box>

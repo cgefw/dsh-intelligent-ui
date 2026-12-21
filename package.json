@@ -1,0 +1,50 @@
+{
+  "name": "dsh-intelligent-ui",
+  "version": "0.1.0",
+  "description": "Interactive, streaming answers for DeepSeek Harness · 在对话里直接操作图表、计算器和清单",
+  "type": "module",
+  "license": "MIT",
+  "repository": "github:cgefw/dsh-intelligent-ui",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "generative-ui"
+  ],
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "lib",
+    "NOTICE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-chat"
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node build.js",
+    "test": "node --test tests/*.test.js",
+    "demo": "node scripts/demo.js"
+  },
+  "devDependencies": {
+    "acorn": "8.19.2",
+    "acorn-jsx": "5.3.2",
+    "esbuild": "0.28.2",
+    "jsdom": "31.3.0",
+    "prettier": "3.10.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

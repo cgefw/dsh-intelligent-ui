@@ -1,0 +1,350 @@
+.iu-panel {
+  --iu-bg: var(--dsw-alias-bg-primary, Canvas);
+  --iu-ink: var(--dsw-alias-label-primary, CanvasText);
+  --iu-sub: color-mix(in srgb, currentColor 62%, transparent);
+  --iu-border: color-mix(in srgb, var(--iu-ink) 12%, transparent);
+  --iu-soft: color-mix(in srgb, var(--iu-ink) 4%, transparent);
+  --iu-accent: #3983ed;
+  container-type: inline-size;
+  position: relative;
+  box-sizing: border-box;
+  color: var(--iu-ink);
+  background: var(--iu-bg);
+  margin: 14px 0;
+  padding: 20px 22px;
+  border: 1px solid var(--iu-border);
+  border-radius: 20px;
+  font:
+    normal 15px/1.52 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  text-align: start;
+  isolation: isolate;
+  box-shadow: 0 2px 5px #00000005;
+}
+.iu-panel * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.iu-box,
+.iu-control {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.iu-row,
+.iu-line,
+.iu-step,
+.iu-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.iu-row,
+.iu-line {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.iu-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--iu-columns), minmax(0, 1fr));
+  gap: 10px;
+}
+.iu-title {
+  font-size: 18px;
+  font-weight: 620;
+  letter-spacing: -0.025em;
+  line-height: 1.4;
+  padding-right: 36px;
+}
+.iu-muted,
+.iu-metric small {
+  font-size: 13px;
+  color: var(--iu-sub);
+  font-weight: 400;
+}
+.iu-metric {
+  padding: 13px 16px;
+  background: var(--iu-soft);
+  border-radius: 14px;
+}
+.iu-metric > div {
+  font-size: clamp(20px, 5cqi, 28px);
+  font-weight: 600;
+  line-height: 1.36;
+  letter-spacing: -0.03em;
+}
+.iu-metric small {
+  margin-inline-start: 5px;
+  letter-spacing: normal;
+}
+.iu-rule {
+  height: 1px;
+  background: var(--iu-border);
+}
+.iu-badge {
+  padding: 3px 10px;
+  background: color-mix(in srgb, var(--iu-accent) 10%, transparent);
+  border-radius: 20px;
+  color: var(--iu-accent);
+  font-size: 13px;
+  width: fit-content;
+  font-weight: 550;
+}
+.iu-panel button,
+.iu-panel input {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  accent-color: var(--iu-accent);
+}
+.iu-panel button:focus-visible,
+.iu-panel input:focus-visible {
+  outline: 2px solid var(--iu-accent);
+  outline-offset: 3px;
+}
+.iu-panel button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.iu-panel .iu-btn,
+.iu-panel .iu-step button,
+.iu-panel input[type='number'] {
+  border: 1px solid var(--iu-border);
+  border-radius: 24px;
+  padding: 7px 15px;
+  font-weight: 500;
+}
+.iu-panel .iu-btn:hover,
+.iu-step button:hover,
+.iu-panel .iu-reset:hover {
+  background: var(--iu-soft);
+}
+.iu-panel .iu-step button {
+  width: 33px;
+  height: 33px;
+  padding: 0;
+  font-size: 20px;
+  line-height: 1;
+}
+.iu-panel input[type='number'] {
+  width: 115px;
+  cursor: text;
+  text-align: center;
+  border-radius: 10px;
+}
+.iu-panel input[type='range'] {
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  margin: 7px 0 12px;
+  border-radius: 5px;
+  background: linear-gradient(
+    to right,
+    var(--iu-accent) var(--iu-fill),
+    var(--iu-border) var(--iu-fill)
+  );
+}
+.iu-panel input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  height: 20px;
+  width: 20px;
+  border: 1px solid #0001;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 5px #0003;
+}
+.iu-control b {
+  color: var(--iu-accent);
+  font-weight: 600;
+}
+.iu-check {
+  cursor: pointer;
+}
+.iu-panel input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  appearance: auto;
+}
+.iu-check input:checked + span {
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+.iu-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  background: var(--iu-soft);
+  padding: 4px;
+  border-radius: 13px;
+  width: fit-content;
+  max-width: 100%;
+}
+.iu-panel .iu-tabs button {
+  padding: 5px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  flex: auto;
+}
+.iu-tabs button[aria-pressed='true'] {
+  background: var(--iu-bg);
+  box-shadow: 0 1px 4px #0002;
+  font-weight: 550;
+}
+.iu-progress {
+  height: 7px;
+  border-radius: 9px;
+  background: var(--iu-soft);
+  overflow: hidden;
+}
+.iu-progress > div {
+  height: 100%;
+  background: var(--iu-accent);
+  border-radius: inherit;
+  transition: width 0.18s;
+}
+.iu-panel .iu-reset {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  color: var(--iu-sub);
+  display: grid;
+  place-items: center;
+}
+.iu-svg {
+  display: block;
+  width: 100%;
+  max-height: 380px;
+  overflow: hidden;
+}
+.iu-plot {
+  position: relative;
+  height: clamp(120px, 34cqi, 218px);
+  margin: 3px 0 24px;
+  color: var(--iu-accent);
+}
+.iu-plot svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.iu-plot button {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  height: 100%;
+  overflow: visible;
+}
+.iu-plot button span {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  color: var(--iu-ink);
+  opacity: 0.62;
+  font-size: 12px;
+  white-space: nowrap;
+  max-width: 13cqi;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.iu-plot i {
+  display: block;
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 2px solid currentColor;
+  background: var(--iu-bg);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.iu-plot [aria-pressed='true'] i {
+  width: 13px;
+  height: 13px;
+  background: currentColor;
+  border-color: var(--iu-bg);
+  box-shadow: 0 0 0 5px color-mix(in srgb, currentColor 15%, transparent);
+}
+.iu-panel ins {
+  color: #139a65;
+  background: #1fbc741a;
+  text-decoration: none;
+}
+.iu-panel del {
+  color: #d85853;
+  background: #ee504d13;
+}
+@container (max-width:440px) {
+  .iu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .iu-metric {
+    padding: 10px;
+  }
+  .iu-metric:last-child:nth-child(odd) {
+    grid-column: 1/-1;
+  }
+}
+@container (max-width:250px) {
+  .iu-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.iu-row > .iu-metric {
+  flex: 1 1 120px;
+}
+.iu-panel .iu-chart > .iu-line {
+  padding-right: 4px;
+}
+.iu-panel .iu-chart > .iu-line strong {
+  font-size: 17px;
+}
+.iu-panel .iu-box > .iu-line:first-child,
+.iu-panel .iu-box > .iu-control:first-child {
+  padding-right: 28px;
+}
+.iu-panel .iu-svg {
+  border-radius: 13px;
+}
+.iu-panel .iu-plot button:focus-visible {
+  outline-offset: -3px;
+}
+.iu-panel .iu-plot button {
+  max-width: 100%;
+}
+.iu-panel .iu-btn,
+.iu-panel .iu-tabs button {
+  transition: background 0.15s ease;
+}
+.iu-panel .iu-plot button:first-of-type,
+.iu-panel .iu-plot button:last-of-type {
+  max-width: 9%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .iu-panel * {
+    transition: none !important;
+  }
+}
+.iu-panel del + ins {
+  margin-left: 0.25em;
+}
+.iu-panel .iu-plot button span {
+  max-width: 10cqi;
+}
+@container (max-width:400px) {
+  .iu-panel .iu-plot button:nth-of-type(even):not(:last-of-type) span {
+    display: none;
+  }
+}

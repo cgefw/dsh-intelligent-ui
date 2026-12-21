@@ -1,0 +1,18 @@
+const [photos, setPhotos] = useState(false);
+const [passport, setPassport] = useState(false);
+const [maps, setMaps] = useState(false);
+const done = (photos ? 1 : 0) + (passport ? 1 : 0) + (maps ? 1 : 0);
+const pct = Math.round(done * 100 / 3);
+
+<box>
+  <title>行前清单</title>
+  <grid columns={2}>
+    <metric label="已完成" value={done} unit="/ 3 项" color="blue"/>
+    <metric label="完成进度" value={pct} unit="%" color="green"/>
+  </grid>
+  <progress value={done} max={3}/>
+  <divider/>
+  <checkbox label="备份照片" checked={photos} onChange={setPhotos}/>
+  <checkbox label="检查护照" checked={passport} onChange={setPassport}/>
+  <checkbox label="下载地图" checked={maps} onChange={setMaps}/>
+</box>
