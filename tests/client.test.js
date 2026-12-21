@@ -15,7 +15,7 @@ Object.assign(globalThis, {
   IS_REACT_ACT_ENVIRONMENT: true,
 })
 const { createRoot } = await import('react-dom/client')
-let Panel
+let Panel, AutoTail
 window.__ModuleLoader__ = {
   load({ factory }) {
     const plugin = factory(createRequire(import.meta.url))
@@ -23,6 +23,10 @@ window.__ModuleLoader__ = {
       slots: {
         inject: (_, f) => f(),
         register: ({ name, key }, fn) => {
+          if (name === 'conversation.chat.turnTail') {
+            AutoTail = fn
+            return
+          }
           assert.equal(name, 'conversation.chat.markdown.fence')
           assert.equal(key, 'iui')
           Panel = fn
@@ -98,4 +102,58 @@ test('tabs and stepper share derived values', async () => {
   await click(get('.iu-tabs button:nth-child(3)'))
   await click(get('.iu-step button:last-child'))
   assert.match(get('.iu-grid').textContent, /810ml/)
+})
+async function answer(text, end = {}, turn = 1) {
+  const data = new Map([
+    [
+      'turn-tail',
+      {
+        closing: {
+          blocks: [
+            { kind: 'reasoning', text: '- 推荐：隐藏\n- 替代：隐藏' },
+            { kind: 'text', text },
+          ],
+        },
+      },
+    ],
+  ])
+  await act(() =>
+    root.render(React.createElement(AutoTail, { turn: { end, turn, data } })),
+  )
+}
+test('existing Markdown advice gets a local comparison without another model turn', async () => {
+  const text =
+    '- **武器类型**：弓\n- **首选**：长弓，适合远距离\n- **下位替代**：短弓，便于携带'
+  await answer(text, undefined)
+  assert.equal(get('.iu-title').textContent, '快速对照')
+  await click(get('.iu-tabs button:last-child'))
+  assert.match(mount.textContent, /短弓/)
+  assert.doesNotMatch(mount.textContent, /隐藏/)
+  await click(get('.iu-reset'))
+  assert.equal(mount.textContent, '')
+})
+test('automatic summary ignores incomplete turns, plain facts, code and existing UI', async () => {
+  for (const sample of [
+    '巴黎。',
+    '- 日期：周二\n- 地点：学校',
+    '```iui\n<box/>\n```\n- 推荐：A\n- 备选：B',
+    '```js\n- 推荐：A\n- 备选：B\n```',
+  ]) {
+    await answer(sample, {}, 2)
+    assert.equal(mount.textContent, '')
+  }
+  await answer('- 推荐：A\n- 备选：B', null, 3)
+  assert.equal(mount.textContent, '')
+})
+test('handles recommendation tables and task lists', async () => {
+  await answer(
+    '推荐对比\n| 机型 | 优势 |\n| --- | --- |\n| A | 便携 |\n| B | 续航 |',
+    {},
+    4,
+  )
+  await click(get('.iu-tabs button:last-child'))
+  assert.match(mount.textContent, /续航/)
+  await answer('- [x] 拍照\n- [ ] 备份', {}, 5)
+  await click(get('label:last-child input'))
+  assert.match(mount.textContent, /2 \/ 2/)
 })

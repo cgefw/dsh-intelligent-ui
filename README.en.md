@@ -1,6 +1,6 @@
 # DSH Intelligent UI
 
-[中文](README.md) · [Interactive offline demo](https://github.com/cgefw/dsh-intelligent-ui/releases/download/v0.1.0/Intelligent-UI.html) · [Examples](examples)
+[中文](README.md) · [Interactive offline demo](https://github.com/cgefw/dsh-intelligent-ui/releases/download/v0.2.0/Intelligent-UI.html) · [Examples](examples)
 
 Interactive answers inside DeepSeek Harness. Select a point on a running chart, scale a recipe or move a moon around its orbit. The model composes the layout and formulas. Each subsequent interaction runs locally.
 
@@ -11,10 +11,14 @@ Interactive answers inside DeepSeek Harness. Select a point on a running chart, 
 Start [DeepSeek Harness](https://www.deepseek.com/en/download/) once, then quit it completely. Run the following and reopen the app. Replace `desktop` with `web` for DSH Web.
 
 ```sh
-dsh plugin --profile desktop add "github:cgefw/dsh-intelligent-ui#v0.1.0"
+dsh plugin --profile desktop add "github:cgefw/dsh-intelligent-ui#v0.2.0"
 ```
 
 Start a new conversation and try “Three bagels take 225 g flour, 135 g water and 6 g salt. Give me an interactive slider to scale the batch. Start at seven.”
+
+### Automatic answers
+
+Ask “Which camera should I take hiking, a phone, a mirrorless camera or an action camera?” The model is prompted to make a comparison without a special command. A local fallback also detects labeled recommendations, comparison tables and Markdown task lists in completed replies. It preserves the original answer and skips code blocks. Simple factual answers can stay brief.
 
 ### How it works
 
