@@ -21,13 +21,28 @@ class Guard extends React.Component {
   static getDerivedStateFromError() {
     return { error: true }
   }
+  componentDidUpdate(previous, previousState) {
+    if (
+      previousState.error &&
+      this.state.error &&
+      (previous.code !== this.props.code ||
+        previous.streaming !== this.props.streaming)
+    ) {
+      this.setState({ error: false })
+    }
+  }
   render() {
     return this.state.error ? this.props.fallback : this.props.children
   }
 }
 function Panel(props) {
   return (
-    <Guard key={props.sessionId} fallback={props.children}>
+    <Guard
+      code={props.code}
+      streaming={props.streaming}
+      key={props.sessionId}
+      fallback={props.children}
+    >
       <Live {...props} />
     </Guard>
   )

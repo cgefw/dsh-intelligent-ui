@@ -1,6 +1,6 @@
 # DSH Intelligent UI
 
-[中文](README.md) · [Interactive offline demo](https://github.com/cgefw/dsh-intelligent-ui/releases/download/v0.3.0/Intelligent-UI.html) · [Examples](examples)
+[中文](README.md) · [Interactive offline demo](https://github.com/cgefw/dsh-intelligent-ui/releases/download/v0.3.1/Intelligent-UI.html) · [Examples](examples)
 
 Interactive answers inside DeepSeek Harness. Select a point on a running chart, scale a recipe or move a moon around its orbit. The model composes the layout and formulas. Each subsequent interaction runs locally.
 
@@ -11,7 +11,7 @@ Interactive answers inside DeepSeek Harness. Select a point on a running chart, 
 Start [DeepSeek Harness](https://www.deepseek.com/en/download/) once, then quit it completely. Run the following and reopen the app. Replace `desktop` with `web` for DSH Web.
 
 ```sh
-dsh plugin --profile desktop add "github:cgefw/dsh-intelligent-ui#v0.3.0"
+dsh plugin --profile desktop add "github:cgefw/dsh-intelligent-ui#v0.3.1"
 ```
 
 Start a new conversation and try “Three bagels take 225 g flour, 135 g water and 6 g salt. Give me an interactive slider to scale the batch. Start at seven.”
