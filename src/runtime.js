@@ -42,7 +42,9 @@ function identifier(n) {
 export function run(program, state, commit) {
   const vars = new Map(),
     setters = new Map()
-  let remaining = 12000,
+  let checklists = 0,
+    photos = 0,
+    remaining = 12000,
     elements = 0,
     chars = 0
   function evaluate(n, env = vars, depth = 0) {
@@ -133,6 +135,14 @@ export function run(program, state, commit) {
             ),
           )
         }
+        if (
+          method === 'filter' &&
+          Array.isArray(obj) &&
+          n.arguments.length === 1 &&
+          n.arguments[0].type === 'Identifier' &&
+          n.arguments[0].name === 'Boolean'
+        )
+          return obj.filter(Boolean)
         if (method === 'map' && Array.isArray(obj)) {
           const cb = n.arguments[0]
           check(cb?.type === 'ArrowFunctionExpression' && cb.params.length <= 2)
@@ -215,7 +225,35 @@ export function run(program, state, commit) {
           check(!Array.isArray(part))
           if (typeof part === 'string') check((chars += part.length) < 50000)
         }
-        return { tag, props, children, actions }
+        const node = { tag, props, children, actions }
+        if (tag === 'checklist') {
+          check(++checklists <= 4)
+          node.position = n.start
+          node.checked = (field) => state[field] === true
+          node.toggle = commit
+        }
+        if (tag === 'photos') {
+          // Keep network topics independent of interactive state.
+          if (
+            ++photos > 1 ||
+            (n !== program.root && !program.root.children.includes(n))
+          )
+            return null
+          const topics = n.openingElement.attributes.filter(
+            (x) => x.name.name === 'topics',
+          )
+          const raw = topics[0]?.value?.expression ?? topics[0]?.value
+          if (
+            topics.length !== 1 ||
+            !(
+              raw?.type === 'Literal' ||
+              (raw?.type === 'ArrayExpression' &&
+                raw.elements.every((x) => x?.type === 'Literal'))
+            )
+          )
+            return null
+        }
+        return node
       }
     }
     throw Error('Unsupported syntax')

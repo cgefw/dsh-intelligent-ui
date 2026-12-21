@@ -2,24 +2,24 @@
 
 # DSH Intelligent UI
 
-**在 DeepSeek Harness 里直接看懂流程、比较方案、试算结果。**
+**一句话提问，在 DeepSeek Harness 里看照片、读图解、操作清单。**
 
 [![Release](https://img.shields.io/github/v/release/cgefw/dsh-intelligent-ui?color=387fee&label=release)](https://github.com/cgefw/dsh-intelligent-ui/releases/latest)
 ![DeepSeek Harness](https://img.shields.io/badge/DSH-0.3.0--rc.4-161b22)
 ![Desktop and Web](https://img.shields.io/badge/Desktop_%C2%B7_Web-React-148376)
 [![MIT](https://img.shields.io/badge/license-MIT-65748b)](LICENSE)
 
-[下载离线互动示例](https://github.com/cgefw/dsh-intelligent-ui/releases/download/v0.3.1/Intelligent-UI.html)　·　[快速安装](#安装)　·　[组件与语法](docs/protocol.md)　·　[English](README.en.md)
+[下载互动示例](https://github.com/cgefw/dsh-intelligent-ui/releases/download/v0.4.0/Intelligent-UI.html)　·　[快速安装](#安装)　·　[组件与语法](docs/protocol.md)　·　[English](README.en.md)
 
 </div>
 
-> 方案 A 每月 15 元，每次再付 1 元。方案 B 每月 45 元不限次。一个月用 26 次，选哪个？
+> 为什么凸透镜能聚光？
 
-**选 A，每月省 4 元。** 把下图右上角的滑块拖到 30 次，两种方案刚好同价。再多用一次，推荐就会换成 B。下载离线示例即可操作。
+拖动焦距，观察光线交点如何移动。也可以勾选骑行清单、比较计费方式、查看两种实物的照片。所有操作都留在当前回答里。
 
-![插件渲染的流程图、方案比较、配方换算、折线图与轨道图](docs/preview.png)
+![插件渲染的光路图、出行清单、动态比较和折线图](docs/preview.png)
 
-*八个示例使用与插件相同的渲染器。下载 HTML 后在浏览器中打开即可操作，无需密钥。*
+*下载 HTML 后直接用浏览器打开。11 个示例共用插件的渲染器，其中 10 个可以离线使用。图片示例按需联网。*
 
 ## 安装
 
@@ -28,11 +28,11 @@
 在 **Plugins → Add plugin** 粘贴下方地址，安装后重启。也可以直接使用下一段命令。
 
 ```text
-github:cgefw/dsh-intelligent-ui#v0.3.1
+github:cgefw/dsh-intelligent-ui#v0.4.0
 ```
 
 ```sh
-dsh plugin --profile desktop add "github:cgefw/dsh-intelligent-ui#v0.3.1"
+dsh plugin --profile desktop add "github:cgefw/dsh-intelligent-ui#v0.4.0"
 ```
 
 使用 DSH Web 时，把命令中的 `desktop` 换成 `web`。插件自带编译好的客户端。沿用 DSH 已配置的模型和凭据，插件本身无需 API Key。
@@ -43,6 +43,9 @@ dsh plugin --profile desktop add "github:cgefw/dsh-intelligent-ui#v0.3.1"
 
 | 读者需要做什么 | 回答里会看到什么 |
 | --- | --- |
+| 识别外观 | 一个主题可以展示多张照片，多个主题可以并排查看。图片下方标出作者与许可。 |
+| 解释原理 | 在相应段落里画 SVG 示意图，用箭头、标注和颜色说明关系。 |
+| 准备物品或任务 | 分组勾选，自动统计进度。 |
 | 看清差异 | 同一张表列出选项和共同指标。可以试算时，输入和结果放在一起。 |
 | 理解系统 | 关键指标并排展示，分组、并行步骤和结果之间自动连线。 |
 | 探索变化 | 调整数量或条件，直接看图表、示意图和计算结果更新。 |
@@ -50,18 +53,24 @@ dsh plugin --profile desktop add "github:cgefw/dsh-intelligent-ui#v0.3.1"
 
 旧版 `iui` 卡片也会经过检查。切换同一选项的重复按钮会被移除。单组选择器只有文字和数字变化时，兼容的布局会展开成对照表。已有纯文字回答保持原样，生成新图需要重新提问。
 
+## 图片从哪里来
+
+首次显示照片组件时可以选 **仅本次加载** 或 **启用自动配图**。自动设置保存在当前客户端，可在图片下方关闭。桌面端和 Web 端单独设置。图片来自 [Wikimedia Commons](https://commons.wikimedia.org/)，点击可查看文件页、作者及许可。检索结果可能与描述不符，尤其是同名事物和外形相近的品种。
+
+开启后，客户端会通过公网向 Wikimedia 发送模型写入照片组件的英文主题，按需查询英文维基百科的相关图片并加载缩略图。模型可能把对话里的名称用作关键词。处理私人信息或内部项目时建议保持关闭。插件限制查询格式和来源域名，无法判断一个英文词组是否敏感。
+
 ## 试着问
 
-新建会话，把下列任意一句发给模型。想更明确地指定渲染方式，可以补一句「请用 iui 交互卡片回答」。
+新建会话，像平时一样问。模型会自己选择排版，有时也会直接使用普通文字和表格。
 
 | 想试什么 | 可以直接发送的问题 |
 | --- | --- |
-| 流程图 | 一封邮件从点发送到对方收件箱，中间发生了什么？ |
-| 动态换算 | 3 个贝果需要 225 克面粉、135 克水和 6 克盐。用滑块调整数量，默认 7 个，并排列出三项用量。 |
-| 选点联动 | 最近八次跑 5 公里用了 28.2、27.5、27.9、27.2、26.5、26.9、26.2、25.7 分钟。画个可点击的折线图，看每次比首次快了多少秒。 |
-| 交互图解 | 用一个深色 SVG 画地月圆轨道，用 0 到 360 度的滑块控制月球位置，按 27.3 天一圈显示天数。 |
-| 清单 | 做一个出发前清单，含备份照片、检查护照、下载地图。勾选时更新进度条。 |
-| 文本差异 | 把「周二发布，邀请 30 人」和「周四发布，邀请 50 人」做成可切换原文、修订和对比的视图。 |
+| 照片对比 | 帆船和皮划艇有什么区别？ |
+| 自绘图解 | 为什么凸透镜能聚光？ |
+| 分组清单 | 周末骑行带什么？ |
+| 流程图 | 一封邮件从发出到送达经过哪些环节？ |
+| 动态换算 | 3 个贝果需要 225 克面粉、135 克水和 6 克盐，换成 7 个呢？ |
+| 趋势 | 六次训练跑了 3、4、4、6、5、7 公里，进展怎么样？ |
 
 ## 工作方式
 
@@ -74,7 +83,7 @@ dsh plugin --profile desktop add "github:cgefw/dsh-intelligent-ui#v0.3.1"
 ## 隐私与边界
 
 - 模型请求仍经 DSH 发给你选择的提供商。插件不读取密钥、不添加遥测。数值和勾选状态按会话与回答暂存在当前窗口的 sessionStorage，关闭窗口后可能丢失，不会自动发回模型。
-- 仅支持[列出的标签和表达式](docs/protocol.md)。不执行任意 JavaScript、HTML、网络请求或系统命令。该限制仅作用于交互代码块，DSH 自身的工具权限仍需单独管理。
+- 仅支持[列出的标签和表达式](docs/protocol.md)。表达式不能执行任意 JavaScript、HTML、网络请求或系统命令。只有独立的照片组件可以在启用后查询上述公开图源。该限制仅作用于交互代码块，DSH 自身的工具权限仍需单独管理。
 - 生成质量取决于模型，较复杂的问题可能需要缩小范围。若看到源码，先确认插件已启用并开启新会话，再要求模型使用文档中的语法。无法解析的最终回答保留原代码块。图表和计算依赖输入，使用前请核实数据和公式。
 
 ## 开发与卸载
@@ -88,7 +97,7 @@ npm test
 npm run demo
 ```
 
-打开生成的 `demo.html` 查看[八个示例](examples)。卸载前完全退出客户端，执行下方命令后重新打开。
+打开生成的 `demo.html` 查看[全部示例](examples)。卸载前完全退出客户端，执行下方命令后重新打开。
 
 ```sh
 dsh plugin --profile desktop remove dsh-intelligent-ui

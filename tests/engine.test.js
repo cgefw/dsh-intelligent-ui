@@ -10,7 +10,7 @@ const evaluate = (code, state = {}) => run(compile(code), state, () => {})
 test('The prompt contains a working example', () => {
   let section
   apply({ systemPrompt: { section: (value) => (section = value) } })
-  const ui = evaluate(section.text.split('```')[1].slice(3))
+  const ui = evaluate(section.text.split('```')[3].slice(3))
   assert.equal(ui.children[0].children[0].props.cells[1], '17.50')
 })
 for (const name of readdirSync('examples')) {

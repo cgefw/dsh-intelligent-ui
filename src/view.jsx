@@ -1,3 +1,5 @@
+import { Photos } from './photos.jsx'
+import { checklist } from './checklist.jsx'
 import { renderTable, renderFlow } from './report.jsx'
 import React from 'react'
 import { Chart, Diff } from './chart.jsx'
@@ -19,14 +21,49 @@ function paint(value) {
 const clamp = (n, a, b, f) =>
   Number.isFinite(+n) ? Math.min(b, Math.max(a, +n)) : f
 const graphics = new Set(
-  'g circle ellipse rect line path polyline polygon text'.split(' '),
+  'g circle ellipse rect line path polyline polygon text tspan'.split(' '),
 )
 const attributes = new Set(
-  'x y x1 y1 x2 y2 cx cy r rx ry width height d points opacity fillOpacity strokeOpacity strokeWidth strokeLinecap strokeLinejoin strokeDasharray fontSize fontWeight textAnchor transform'.split(
+  'x y x1 y1 x2 y2 cx cy r rx ry width height d points opacity fillOpacity strokeOpacity strokeWidth strokeLinecap strokeLinejoin strokeDasharray fontSize fontWeight textAnchor transform dominantBaseline alignmentBaseline dx dy fillRule strokeDashoffset'.split(
     ' ',
   ),
 )
 function graphic(tag, p, children, key) {
+  if (tag === 'arrow') {
+    const { x1, y1, x2, y2 } = p
+    if (![x1, y1, x2, y2].every((v) => Number.isFinite(+v)))
+      throw Error('Arrow coordinates')
+    const length = Math.hypot(x2 - x1, y2 - y1)
+    const angle = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI
+    const size = Math.min(length / 2, clamp(p.head, 3, 18, 7))
+    const color = paint(p.stroke) || paint(p.color) || 'currentColor'
+    return (
+      <g
+        key={key}
+        transform={
+          'translate(' +
+          Number(x1) +
+          ' ' +
+          Number(y1) +
+          ') rotate(' +
+          angle +
+          ')'
+        }
+      >
+        <line
+          x2={length - size * 0.7}
+          stroke={color}
+          strokeWidth={clamp(p.strokeWidth, 0.25, 15, 1.7)}
+        />
+        <path
+          d={
+            'M' + length + ' 0 l-' + size + ' ' + size / 2 + ' v-' + size + ' Z'
+          }
+          fill={color}
+        />
+      </g>
+    )
+  }
   if (!graphics.has(tag)) throw Error('Unknown shape')
   const attrs = { key, fill: paint(p.fill), stroke: paint(p.stroke) }
   for (const [attr, v] of Object.entries(p)) {
@@ -46,6 +83,9 @@ export function view(tree, key = 0, inSvg = false) {
   const { tag, props: p } = tree
   // Validate incomplete reports inside Live's render attempt, before React
   // commits a partial tree. A missing branch can arrive in the next chunk.
+  if (!inSvg && tag === 'photos')
+    return <Photos key={key} topics={p.topics} labels={p.labels} />
+  if (!inSvg && tag === 'checklist') return checklist(tree, key)
   if (!inSvg && tag === 'table') return renderTable(tree, key)
   if (!inSvg && tag === 'flow') return renderFlow(tree, paint, key)
   const child = tree.children.map((c, i) => view(c, i, inSvg || tag === 'svg'))
