@@ -11,7 +11,7 @@ test('The prompt contains a working example', () => {
   let section
   apply({ systemPrompt: { section: (value) => (section = value) } })
   const ui = evaluate(section.text.split('```')[1].slice(3))
-  assert.equal(ui.children[1].children[1].props.value, '17.50')
+  assert.equal(ui.children[0].children[0].props.cells[1], '17.50')
 })
 for (const name of readdirSync('examples')) {
   test('renders ' + name, () =>

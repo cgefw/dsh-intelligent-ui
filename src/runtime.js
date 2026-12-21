@@ -151,6 +151,7 @@ export function run(program, state, commit) {
         const tag = n.openingElement.name.name
         check(typeof tag === 'string')
         const props = Object.create(null)
+        const actions = Object.create(null)
         for (const a of n.openingElement.attributes) {
           check(a.type === 'JSXAttribute' && a.name.type === 'JSXIdentifier')
           const key = a.name.name
@@ -167,6 +168,17 @@ export function run(program, state, commit) {
             )
             const variable = setters.get(identifier(direct ? arg : body.callee))
             check(variable)
+            const next = body?.arguments[0]
+            const identity =
+              next?.type === 'Identifier' && next.name === arg.params[0]?.name
+            actions[key] = {
+              variable,
+              direct: direct || identity,
+              literal: next?.type === 'Literal' ? next.value : undefined,
+              source: n.openingElement.attributes.find(
+                (attr) => attr.name?.name === 'value',
+              )?.value?.expression?.name,
+            }
             props[key] = (input) => {
               try {
                 remaining = 2000
@@ -203,7 +215,7 @@ export function run(program, state, commit) {
           check(!Array.isArray(part))
           if (typeof part === 'string') check((chars += part.length) < 50000)
         }
-        return { tag, props, children }
+        return { tag, props, children, actions }
       }
     }
     throw Error('Unsupported syntax')

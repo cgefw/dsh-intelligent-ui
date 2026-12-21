@@ -1,20 +1,12 @@
 import React from 'react'
 import { compile } from './compiler.js'
-import { run } from './runtime.js'
+import { layout } from './layout.js'
 import { view } from './view.jsx'
 import { storageKey, remember, restore } from './storage.js'
-import { AutoTail } from './automatic.jsx'
 import css from './panel.css'
 
 export const inject = ['slots']
 export function apply(ctx) {
-  const tail = 'conversation.chat.turnTail'
-  ctx.slots.inject(tail, () =>
-    ctx.slots.register(
-      { name: tail, id: 'dsh-intelligent-ui/automatic', order: 70 },
-      AutoTail,
-    ),
-  )
   const name = 'conversation.chat.markdown.fence'
   ctx.slots.inject(name, () =>
     ctx.slots.register(
@@ -67,21 +59,27 @@ function Live({ code, streaming, sessionId, children }) {
   }, [code, streaming])
   const change = (key, next) =>
     key === null ? fail(true) : set((prev) => ({ ...prev, [key]: next }))
-  let ui
-  try {
-    if (program) ui = view(run(program, edits, change))
-  } catch {}
+  const result = React.useMemo(() => {
+    try {
+      if (program) {
+        const tree = layout(program, edits, change, streaming)
+        return { ui: view(tree), readOnly: tree.readOnly }
+      }
+    } catch {}
+    return {}
+  }, [program, edits, streaming])
+  const { ui, readOnly } = result
   React.useEffect(() => {
     if (ui) last.current = ui
   }, [ui])
   if (failed || (!streaming && !ui)) return children
   if (!ui && !last.current)
-    return <span style={{ opacity: 0.58 }}>正在生成交互界面…</span>
+    return <span style={{ opacity: 0.58 }}>正在绘制…</span>
   return (
     <section ref={ref} className="iu-panel" aria-label="Intelligent UI">
       <style>{css}</style>
       {ui ?? last.current}
-      {Object.keys(edits).length > 0 && (
+      {!readOnly && Object.keys(edits).length > 0 && (
         <button
           type="button"
           className="iu-reset"

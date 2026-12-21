@@ -9,11 +9,9 @@
   position: relative;
   box-sizing: border-box;
   color: var(--iu-ink);
-  background: var(--iu-bg);
-  margin: 14px 0;
-  padding: 20px 22px;
-  border: 1px solid var(--iu-border);
-  border-radius: 20px;
+  margin: 16px 0;
+  padding: 0;
+  background: transparent;
   font:
     normal 15px/1.52 -apple-system,
     BlinkMacSystemFont,
@@ -23,7 +21,6 @@
   overflow-wrap: anywhere;
   text-align: start;
   isolation: isolate;
-  box-shadow: 0 2px 5px #00000005;
 }
 .iu-panel * {
   box-sizing: border-box;
@@ -58,7 +55,7 @@
   font-weight: 620;
   letter-spacing: -0.025em;
   line-height: 1.4;
-  padding-right: 36px;
+  padding-right: 30px;
 }
 .iu-muted,
 .iu-metric small {
@@ -67,12 +64,11 @@
   font-weight: 400;
 }
 .iu-metric {
-  padding: 13px 16px;
-  background: var(--iu-soft);
-  border-radius: 14px;
+  padding: 0;
 }
 .iu-metric > div {
-  font-size: clamp(20px, 5cqi, 28px);
+  margin-top: 4px;
+  font-size: clamp(18px, 4.2cqi, 24px);
   font-weight: 600;
   line-height: 1.36;
   letter-spacing: -0.03em;
@@ -214,8 +210,8 @@
 }
 .iu-panel .iu-reset {
   position: absolute;
-  right: 12px;
-  top: 12px;
+  right: 0;
+  top: 0;
   border-radius: 50%;
   width: 28px;
   height: 28px;
@@ -291,7 +287,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .iu-metric {
-    padding: 10px;
+    padding: 0;
   }
   .iu-metric:last-child:nth-child(odd) {
     grid-column: 1/-1;
@@ -347,4 +343,201 @@
   .iu-panel .iu-plot button:nth-of-type(even):not(:last-of-type) span {
     display: none;
   }
+}
+.iu-panel > .iu-box:has(input, button) {
+  border: 1px solid var(--iu-border);
+  padding: 18px 20px;
+  border-radius: 16px;
+  gap: 16px;
+}
+.iu-panel:has(input, .iu-box button) .iu-reset {
+  right: 9px;
+  top: 10px;
+}
+.iu-panel > .iu-box:has(input, button) > :first-child:not(.iu-title) {
+  margin-right: 26px;
+}
+.iu-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.iu-panel table.iu-table {
+  width: 100%;
+  display: table;
+  font-size: 14px;
+  line-height: 1.55;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-spacing: 0;
+  border-collapse: collapse;
+  margin: 0;
+}
+.iu-panel .iu-table :is(th, td) {
+  border: 0;
+  border-bottom: 1px solid var(--iu-border);
+  background: transparent;
+  padding: 10px 10px;
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+  min-width: min(16cqi, 88px);
+  max-width: 42ch;
+}
+.iu-panel .iu-table tr {
+  background: transparent;
+  border: 0;
+}
+.iu-panel .iu-table th {
+  font-weight: 620;
+  white-space: nowrap;
+}
+.iu-panel .iu-table tr > :first-child {
+  padding-left: 0;
+}
+.iu-panel .iu-table tr > :last-child {
+  padding-right: 0;
+}
+.iu-panel .iu-table tr:last-child td {
+  border-bottom: 0;
+}
+.iu-panel .iu-table .iu-num {
+  text-align: end;
+  white-space: nowrap;
+  min-width: 0;
+}
+.iu-panel .iu-table caption,
+.iu-panel .iu-flow figcaption {
+  caption-side: bottom;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--iu-sub);
+  text-align: start;
+  line-height: 1.5;
+}
+.iu-panel figure.iu-flow {
+  --iu-tone: #7587a0;
+  --wire: color-mix(in srgb, var(--iu-ink) 40%, transparent);
+  --arm: 13px;
+  border: 1px solid var(--iu-border);
+  border-radius: 16px;
+  padding: 18px 12px 12px;
+  margin: 0;
+  overflow-x: auto;
+  text-align: center;
+  font-size: clamp(13px, 2.5cqi, 17px);
+  line-height: 1.45;
+}
+.iu-layers {
+  display: flex;
+  flex-direction: column;
+  gap: calc(2 * var(--arm));
+  position: relative;
+}
+.iu-layers > * {
+  position: relative;
+}
+.iu-layers > * + *::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  height: calc(2 * var(--arm));
+  left: 50%;
+  border-left: 1px solid var(--wire);
+}
+.iu-group {
+  background: color-mix(in srgb, var(--iu-tone) 5%, transparent);
+  border: 1.5px dashed var(--iu-tone);
+  border-radius: 14px;
+  padding: 12px 8px;
+}
+.iu-group-label {
+  margin: 0 0 10px;
+  font-weight: 550;
+}
+.iu-stage {
+  display: flex;
+  justify-content: center;
+}
+.iu-branch {
+  flex: 1;
+  display: flex;
+  padding: 0 clamp(3px, 1.1cqi, 10px);
+  position: relative;
+}
+.iu-branch:only-child {
+  max-width: max(56%, 13em);
+}
+.iu-branch > div {
+  width: 100%;
+  display: grid;
+  place-items: center;
+  padding: 9px 5px;
+  font-weight: 500;
+  background: color-mix(in srgb, var(--iu-tone) 12%, transparent);
+  border-radius: 10px;
+  border: 1.5px solid var(--iu-tone);
+}
+.iu-stage:not(:first-child):has(.iu-branch:nth-child(2))::before {
+  bottom: calc(100% + var(--arm));
+  height: var(--arm);
+}
+.iu-stage:has(.iu-branch:nth-child(2)) + *::before {
+  height: var(--arm);
+}
+.iu-stage:has(.iu-branch:nth-child(2))
+  + .iu-stage:has(.iu-branch:nth-child(2))::before {
+  height: 0;
+}
+.iu-stage:not(:first-child) .iu-branch:not(:only-child)::before,
+.iu-stage:not(:last-child) .iu-branch:not(:only-child)::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--arm);
+  background: linear-gradient(var(--wire), var(--wire)) center/1px 100%
+    no-repeat;
+}
+.iu-stage:not(:first-child) .iu-branch:not(:only-child)::before {
+  bottom: 100%;
+  border-top: 1px solid var(--wire);
+}
+.iu-stage:not(:last-child) .iu-branch:not(:only-child)::after {
+  top: 100%;
+  border-bottom: 1px solid var(--wire);
+}
+.iu-branch:first-child::before,
+.iu-branch:first-child::after {
+  clip-path: inset(0 0 0 calc(50% - 1px));
+}
+.iu-branch:last-child::before,
+.iu-branch:last-child::after {
+  clip-path: inset(0 calc(50% - 1px) 0 0);
+}
+@container (max-width:440px) {
+  .iu-panel > .iu-box:has(input, button) {
+    padding: 14px;
+  }
+  .iu-panel figure.iu-flow {
+    padding: 12px 6px;
+    --arm: 10px;
+  }
+  .iu-group {
+    padding: 10px 3px;
+  }
+  .iu-panel .iu-table :is(th, td) {
+    padding: 8px 6px;
+  }
+  .iu-panel .iu-table td:not(.iu-num) {
+    min-width: 5em;
+  }
+}
+.iu-branch small {
+  display: block;
+  font-size: 0.84em;
+  line-height: 1.45;
+  font-weight: 400;
+  margin-top: 4px;
+  opacity: 0.78;
 }

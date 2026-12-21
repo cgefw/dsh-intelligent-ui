@@ -1,0 +1,20 @@
+<box>
+  <title>一张照片如何完成备份？</title>
+  <grid columns={3}>
+    <metric label="本次导入" value={128} unit="张"/>
+    <metric label="新增照片" value={116} unit="张"/>
+    <metric label="重复跳过" value={12} unit="张"/>
+  </grid>
+  <flow caption="示例批次 · 两份副本都通过校验后才标记为完成。">
+    <stage label="相机存储卡"/>
+    <group label="本地整理" color="green">
+      <stage label="按内容去重"/>
+      <stage items={["原片归档","生成预览","建立索引"]}/>
+      <stage label="整理完成"/>
+    </group>
+    <group label="双份备份" color="blue">
+      <stage items={["外置硬盘","家庭存储"]}/>
+      <stage label="校验文件完整性"/>
+    </group>
+  </flow>
+</box>
