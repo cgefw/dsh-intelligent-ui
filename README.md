@@ -7,7 +7,7 @@
 [![Release](https://img.shields.io/github/v/release/cgefw/dsh-intelligent-ui?color=387fee&label=release)](https://github.com/cgefw/dsh-intelligent-ui/releases/latest)
 ![DeepSeek Harness](https://img.shields.io/badge/DSH-0.3.0--rc.4-161b22)
 ![Desktop and Web](https://img.shields.io/badge/Desktop_%C2%B7_Web-React-148376)
-[![MIT](https://img.shields.io/badge/license-MIT-65748b)](LICENSE)
+[![MITNC-1.0](https://img.shields.io/badge/license-MITNC--1.0-65748b)](LICENSE)
 
 [下载互动示例](https://github.com/cgefw/dsh-intelligent-ui/releases/download/v0.4.0/Intelligent-UI.html)　·　[快速安装](#安装)　·　[组件与语法](docs/protocol.md)　·　[English](README.en.md)
 
@@ -103,4 +103,4 @@ npm run demo
 dsh plugin --profile desktop remove dsh-intelligent-ui
 ```
 
-[MIT](LICENSE) · [第三方许可](NOTICE) · [DeepSeek Harness 插件接口](https://github.com/deepseek-ai/deepseek-harness/tree/main/packages/client/ui-chat)
+[MIT + No Claude (MITNC-1.0)](LICENSE) · [第三方许可](NOTICE) · [DeepSeek Harness 插件接口](https://github.com/deepseek-ai/deepseek-harness/tree/main/packages/client/ui-chat)

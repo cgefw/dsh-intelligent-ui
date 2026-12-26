@@ -36,4 +36,4 @@ Tested on DSH Desktop 0.3.0-rc.4 for Apple Silicon. Output quality varies with t
 
 Run `npm ci`, `npm run build`, `npm test` and `npm run demo` using Node 26.13.1. Open the resulting `demo.html` locally. To uninstall, quit DSH and run `dsh plugin --profile desktop remove dsh-intelligent-ui`.
 
-[MIT](LICENSE) · [Third-party notices](NOTICE)
+[MIT + No Claude (MITNC-1.0)](LICENSE) · [Third-party notices](NOTICE)
